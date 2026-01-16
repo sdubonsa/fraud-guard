@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import Dict, Any
 
 from app.models.common import SuccessResponse
+from app.db.mongodb import check_mongodb_connection
 
 
 router = APIRouter(prefix="/health", tags=["Health"])
@@ -25,15 +26,19 @@ async def health_check():
     Returns:
         SuccessResponse with service health information
     """
+    # Check MongoDB connection
+    db_healthy = await check_mongodb_connection()
+    
     health_data = {
-        "status": "healthy",
+        "status": "healthy" if db_healthy else "degraded",
         "service": "FraudGuard API",
         "timestamp": datetime.utcnow().isoformat(),
-        "version": "1.0.0"
+        "version": "1.0.0",
+        "database": "connected" if db_healthy else "disconnected"
     }
     
     return SuccessResponse(
-        message="Service is healthy",
+        message="Service is healthy" if db_healthy else "Service is degraded",
         data=health_data
     )
 
