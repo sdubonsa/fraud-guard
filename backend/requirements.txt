@@ -1,0 +1,36 @@
+# FastAPI and ASGI server
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Kafka
+aiokafka==0.10.0
+kafka-python==2.0.2
+
+# MongoDB
+motor==3.3.2
+pymongo==4.6.1
+
+# WebSockets
+websockets==12.0
+python-socketio==5.11.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Data validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# AI/ML (for fraud detection)
+scikit-learn==1.4.0
+numpy==1.26.3
+pandas==2.1.4
+
+# HTTP client
+httpx==0.26.0
+aiohttp==3.9.1
+
+# Utilities
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
